@@ -1,0 +1,19 @@
+# gaming-asset-lifecycle
+
+> Typed TypeScript service that expires throwaway game assets with bucket lifecycle rules and a scheduled sweep.
+
+## What this repository proves
+
+User outcome: A concrete ADR-shaped pattern for expiring different classes of game-generated objects.
+Use case: gaming-object-ttl
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: typescript
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `infrai.storage.bucket.set_lifecycle`
+
+Infrai capabilities used: storage.bucket.create, storage.bucket.set_lifecycle, cron.create
+Runnable entry points: see README.md
+Verification sources: `src/game_asset_lifecycle.test.ts`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
